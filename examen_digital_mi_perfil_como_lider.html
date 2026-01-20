@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil como Líder | Wendy's</title>
+
+  <!-- Google Fonts fallback (Intro Rust must be self-hosted if licensed) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --wendys-red:#E11C2A;
+      --wendys-blue:#38B6FF;
+      --wendys-white:#FFFFFF;
+      --wendys-dark:#1a1a1a;
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      font-family:'Montserrat','Garet',sans-serif;
+      background:linear-gradient(180deg,#ffffff,#f5faff);
+      color:var(--wendys-dark);
+    }
+
+    header{
+      background:var(--wendys-blue);
+      color:white;
+      padding:24px 16px;
+      text-align:center;
+    }
+
+    header h1{
+      margin:0;
+      font-size:1.6rem;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    header p{
+      margin-top:8px;
+      font-size:0.95rem;
+      opacity:0.95;
+    }
+
+    main{
+      max-width:900px;
+      margin:auto;
+      padding:24px 16px 80px;
+    }
+
+    .intro{
+      text-align:center;
+      margin-bottom:32px;
+    }
+
+    .intro h2{
+      color:var(--wendys-red);
+      font-size:1.3rem;
+      margin-bottom:8px;
+    }
+
+    .question{
+      background:white;
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .question h3{
+      margin-top:0;
+      font-size:1.05rem;
+    }
+
+    .options{ margin-top:12px; }
+
+    .option{
+      display:block;
+      padding:12px 14px;
+      border:2px solid #e6e6e6;
+      border-radius:12px;
+      margin-bottom:10px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .option:hover{
+      border-color:var(--wendys-blue);
+      background:#f0f8ff;
+    }
+
+    .option input{ margin-right:10px; }
+
+    .submit-container{
+      text-align:center;
+      margin-top:40px;
+    }
+
+    button{
+      background:var(--wendys-red);
+      color:white;
+      border:none;
+      padding:16px 28px;
+      font-size:1rem;
+      border-radius:40px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:0.5px;
+    }
+
+    button:hover{ background:#c91622; }
+
+    #result{
+      display:none;
+      margin-top:40px;
+      padding:30px;
+      background:white;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      text-align:center;
+      white-space:pre-line; /* respeta saltos de línea */
+    }
+
+    #result h2{ color:var(--wendys-red); margin-bottom:10px; }
+    #result p{ font-size:1rem; }
+
+    .bars{margin-top:20px;text-align:left;}
+    .bar-row{margin-bottom:10px;}
+    .bar-label{font-size:0.9rem;margin-bottom:4px;}
+    .bar-bg{background:#eee;border-radius:20px;overflow:hidden;}
+    .bar-fill{height:12px;border-radius:20px;}
+    .a{background:#E11C2A;} /* Autoritario */
+    .b{background:#38B6FF;} /* Participativo */
+    .c{background:#6BCF9E;} /* Democrático */
+    .d{background:#F4C430;} /* Liberal */
+    .e{background:#7B5CFF;} /* Visionario */
+
+    footer{
+      position:fixed;
+      bottom:0;
+      width:100%;
+      background:white;
+      border-top:1px solid #eee;
+      text-align:center;
+      padding:10px;
+      font-size:0.8rem;
+      color:#666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ENTIENDE TU PUESTO</h1>
+  <p>Mi Perfil como Líder · Certificación Crew Leader</p>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>Descubre tu estilo de liderazgo</h2>
+    <p>Responde con honestidad. No hay respuestas buenas o malas.</p>
+  </div>
+
+  <form id="quiz">
+    <!-- PREGUNTA 1 -->
+    <div class="question">
+      <h3>1. Cuando hay un problema durante el turno ocupado (rush), yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="a"> Tomo la decisión inmediatamente y doy instrucciones específicas</label>
+        <label class="option"><input type="radio" name="q1" value="b"> Escucho sugerencias del equipo experimentado antes de decidir</label>
+        <label class="option"><input type="radio" name="q1" value="c"> Convoco al equipo para encontrar la mejor solución juntos</label>
+        <label class="option"><input type="radio" name="q1" value="d"> Confío en que cada quien maneje su área</label>
+        <label class="option"><input type="radio" name="q1" value="e"> Inspiro al equipo recordando nuestros objetivos</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 2 -->
+    <div class="question">
+      <h3>2. Para entrenar a un nuevo empleado, mi enfoque es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="a"> Instrucciones paso a paso y supervisión cercana</label>
+        <label class="option"><input type="radio" name="q2" value="b"> Consultar con empleados experimentados</label>
+        <label class="option"><input type="radio" name="q2" value="c"> Sesiones grupales de aprendizaje</label>
+        <label class="option"><input type="radio" name="q2" value="d"> Recursos básicos y autonomía</label>
+        <label class="option"><input type="radio" name="q2" value="e"> Transmitir la pasión por la cultura Wendy's</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 3 -->
+    <div class="question">
+      <h3>3. Cuando debo asignar tareas durante el turno:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="a"> Asigno según eficiencia</label>
+        <label class="option"><input type="radio" name="q3" value="b"> Consulto con empleados clave</label>
+        <label class="option"><input type="radio" name="q3" value="c"> Llegamos a un acuerdo en equipo</label>
+        <label class="option"><input type="radio" name="q3" value="d"> El equipo se auto-organiza</label>
+        <label class="option"><input type="radio" name="q3" value="e"> Conecto tareas con objetivos</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 4 -->
+    <div class="question">
+      <h3>4. Mi forma de comunicar cambios o nuevas políticas es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="a"> Explico qué cambió y qué se espera</label>
+        <label class="option"><input type="radio" name="q4" value="b"> Hablo primero con empleados de confianza</label>
+        <label class="option"><input type="radio" name="q4" value="c"> Lo discutimos juntos como equipo</label>
+        <label class="option"><input type="radio" name="q4" value="d"> Comparto info y confío en la adaptación</label>
+        <label class="option"><input type="radio" name="q4" value="e"> Explico el por qué del cambio</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 5 -->
+    <div class="question">
+      <h3>5. Durante evaluaciones de desempeño, yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="a"> Doy retroalimentación directa</label>
+        <label class="option"><input type="radio" name="q5" value="b"> Incluyo otras perspectivas</label>
+        <label class="option"><input type="radio" name="q5" value="c"> Conversación bidireccional</label>
+        <label class="option"><input type="radio" name="q5" value="d"> Enfoco en auto-reflexión</label>
+        <label class="option"><input type="radio" name="q5" value="e"> Conecto desempeño con potencial</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 6 -->
+    <div class="question">
+      <h3>6. Un empleado llega constantemente tarde. Mi respuesta típica es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="a"> Doy una advertencia clara con consecuencias</label>
+        <label class="option"><input type="radio" name="q6" value="b"> Consulto con otros supervisores</label>
+        <label class="option"><input type="radio" name="q6" value="c"> Converso para entender y buscar soluciones</label>
+        <label class="option"><input type="radio" name="q6" value="d"> Doy flexibilidad para resolver su situación</label>
+        <label class="option"><input type="radio" name="q6" value="e"> Conecto la puntualidad con objetivos del equipo</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 7 -->
+    <div class="question">
+      <h3>7. Durante un día muy ocupado, la calidad del servicio baja. Yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="a"> Intervengo y reorganizo tareas</label>
+        <label class="option"><input type="radio" name="q7" value="b"> Consulto con empleados experimentados</label>
+        <label class="option"><input type="radio" name="q7" value="c"> Reúno al equipo para solucionarlo juntos</label>
+        <label class="option"><input type="radio" name="q7" value="d"> Confío en que cada área se auto-regule</label>
+        <label class="option"><input type="radio" name="q7" value="e"> Motivo recordando el compromiso con la excelencia</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 8 -->
+    <div class="question">
+      <h3>8. Un cliente presenta una queja seria sobre el servicio. Mi enfoque es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="a"> Manejo la situación directamente</label>
+        <label class="option"><input type="radio" name="q8" value="b"> Resuelvo y luego consulto qué pasó</label>
+        <label class="option"><input type="radio" name="q8" value="c"> Analizo con todo el equipo cómo evitarlo</label>
+        <label class="option"><input type="radio" name="q8" value="d"> Confío en que el empleado aprenda</label>
+        <label class="option"><input type="radio" name="q8" value="e"> Uso la situación para reforzar valores</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 9 -->
+    <div class="question">
+      <h3>9. Cuando un colaborador no cumple el estándar esperado, yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="a"> Corrijo de inmediato y marco claramente el estándar</label>
+        <label class="option"><input type="radio" name="q9" value="b"> Pido opinión a otros líderes antes de actuar</label>
+        <label class="option"><input type="radio" name="q9" value="c"> Converso con el equipo para encontrar soluciones</label>
+        <label class="option"><input type="radio" name="q9" value="d"> Doy espacio para que lo corrija por sí mismo</label>
+        <label class="option"><input type="radio" name="q9" value="e"> Explico cómo su desempeño impacta el propósito</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 10 -->
+    <div class="question">
+      <h3>10. Cuando el equipo está desmotivado, mi reacción es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="a"> Reafirmo reglas y expectativas claras</label>
+        <label class="option"><input type="radio" name="q10" value="b"> Escucho a empleados clave para entender el problema</label>
+        <label class="option"><input type="radio" name="q10" value="c"> Hago una dinámica grupal para levantar ánimo</label>
+        <label class="option"><input type="radio" name="q10" value="d"> Confío en que el equipo se autorregule</label>
+        <label class="option"><input type="radio" name="q10" value="e"> Inspiro recordando la misión y el impacto</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 11 -->
+    <div class="question">
+      <h3>11. Al inicio de un turno importante, yo prefiero:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="a"> Dar instrucciones claras y directas</label>
+        <label class="option"><input type="radio" name="q11" value="b"> Validar el plan con el equipo experimentado</label>
+        <label class="option"><input type="radio" name="q11" value="c"> Acordar el plan entre todos</label>
+        <label class="option"><input type="radio" name="q11" value="d"> Permitir que cada quien gestione su área</label>
+        <label class="option"><input type="radio" name="q11" value="e"> Motivar con una visión clara del turno</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 12 -->
+    <div class="question">
+      <h3>12. Cuando hay un cambio importante en la operación, yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="a"> Establezco cómo se hará y lo ejecuto</label>
+        <label class="option"><input type="radio" name="q12" value="b"> Consulto con líderes clave antes</label>
+        <label class="option"><input type="radio" name="q12" value="c"> Lo trabajamos como equipo</label>
+        <label class="option"><input type="radio" name="q12" value="d"> Dejo que cada área se adapte</label>
+        <label class="option"><input type="radio" name="q12" value="e"> Comunico el cambio como oportunidad</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 13 -->
+    <div class="question">
+      <h3>13. Mi forma de medir el éxito de mi equipo es:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="a"> Cumplimiento estricto de resultados</label>
+        <label class="option"><input type="radio" name="q13" value="b"> Decisiones bien fundamentadas</label>
+        <label class="option"><input type="radio" name="q13" value="c"> Nivel de participación del equipo</label>
+        <label class="option"><input type="radio" name="q13" value="d"> Autonomía y confianza lograda</label>
+        <label class="option"><input type="radio" name="q13" value="e"> Crecimiento y propósito del equipo</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 14 -->
+    <div class="question">
+      <h3>14. Cuando debo tomar una decisión difícil, yo:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q14" value="a"> Decido rápido y actúo</label>
+        <label class="option"><input type="radio" name="q14" value="b"> Consulto antes de decidir</label>
+        <label class="option"><input type="radio" name="q14" value="c"> Busco consenso</label>
+        <label class="option"><input type="radio" name="q14" value="d"> Delego la decisión</label>
+        <label class="option"><input type="radio" name="q14" value="e"> Decido alineado a la visión</label>
+      </div>
+    </div>
+
+    <!-- PREGUNTA 15 -->
+    <div class="question">
+      <h3>15. Considero que un buen líder es alguien que:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q15" value="a"> Mantiene el control del turno</label>
+        <label class="option"><input type="radio" name="q15" value="b"> Escucha y analiza antes de actuar</label>
+        <label class="option"><input type="radio" name="q15" value="c"> Construye junto al equipo</label>
+        <label class="option"><input type="radio" name="q15" value="d"> Confía en su gente</label>
+        <label class="option"><input type="radio" name="q15" value="e"> Inspira a otros a crecer</label>
+      </div>
+    </div>
+    </div>
+
+    <div class="submit-container">
+      <button type="button" onclick="calculateResult()">VER MI RESULTADO</button>
+    </div>
+  </form>
+
+  <div id="result">
+    <h2 id="leaderType"></h2>
+    <p id="leaderDescription"></p>
+
+    <div class="bars" id="bars"></div>
+
+    <hr style="margin:24px 0;">
+    <p style="font-weight:600;color:#E11C2A;">Un gran poder conlleva una gran responsabilidad.</p>
+    <p style="font-size:0.95rem;">Conocer tu liderazgo es el primer paso para ejercerlo de manera consciente y responsable.</p>
+  </div>
+</main>
+
+<footer>
+  Wendy's Entrenamiento · Entiende tu puesto 2026
+</footer>
+
+<script>
+  function calculateResult(){
+    const answers = document.querySelectorAll('input[type=radio]:checked');
+    if(answers.length < 15){
+      alert('Por favor responde todas las preguntas');
+      return;
+    }
+
+    const count = {a:0,b:0,c:0,d:0,e:0};
+    answers.forEach(ans => count[ans.value]++);
+
+    const total = answers.length;
+    const percentages = {
+      a: Math.round((count.a/total)*100),
+      b: Math.round((count.b/total)*100),
+      c: Math.round((count.c/total)*100),
+      d: Math.round((count.d/total)*100),
+      e: Math.round((count.e/total)*100)
+    };
+
+    const dominant = Object.keys(count).reduce((x,y)=> count[x]>count[y] ? x : y);
+
+    const profiles = {
+      a:{title:'Líder Autoritario',desc:'Tomas el control en momentos críticos. Tu fortaleza es la claridad y la decisión bajo presión.',pin:'Yo soy un líder Autoritario y tomo el control cuando más se necesita.'},
+      b:{title:'Líder Participativo',desc:'Escuchas y valoras la experiencia del equipo antes de decidir. Generas respeto y mejores decisiones.',pin:'Yo soy un líder Participativo y escucho para decidir mejor.'},
+      c:{title:'Líder Democrático',desc:'Crees en el trabajo en equipo y en la construcción colectiva. Fomentas compromiso y colaboración.',pin:'Yo soy un líder Democrático y construyo soluciones en equipo.'},
+      d:{title:'Líder Liberal',desc:'Confías en tu equipo y das autonomía. Desarrollas talento y responsabilidad.',pin:'Yo soy un líder Liberal y confío en el potencial de mi equipo.'},
+      e:{title:'Líder Visionario',desc:'Inspiras con propósito y motivas a dar lo mejor. Conectas el trabajo con algo más grande.',pin:'Yo soy un líder Visionario y conecto el trabajo con un propósito.'}
+    };
+
+    document.getElementById('leaderType').innerText = profiles[dominant].title;
+
+    // Usamos template literals para evitar errores de tokens por saltos de línea
+    const descriptionText = `${profiles[dominant].desc}\n\n` +
+      `Pin de liderazgo:\n${profiles[dominant].pin}\n\n` +
+      `Composición de tu liderazgo:\n` +
+      `Autoritario: ${percentages.a}% | ` +
+      `Participativo: ${percentages.b}% | ` +
+      `Democrático: ${percentages.c}% | ` +
+      `Liberal: ${percentages.d}% | ` +
+      `Visionario: ${percentages.e}%`;
+
+    document.getElementById('leaderDescription').innerText = descriptionText;
+
+    const barsContainer = document.getElementById('bars');
+    barsContainer.innerHTML = '';
+
+    const labels = {
+      a:'Autoritario', b:'Participativo', c:'Democrático', d:'Liberal', e:'Visionario'
+    };
+
+    Object.keys(percentages).forEach(key => {
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+
+      row.innerHTML = `
+        <div class="bar-label">${labels[key]} – ${percentages[key]}%</div>
+        <div class="bar-bg">
+          <div class="bar-fill ${key}" style="width:${percentages[key]}%"></div>
+        </div>
+      `;
+
+      barsContainer.appendChild(row);
+    });
+
+    // Test básico: la suma puede variar por redondeo, pero debe estar cerca de 100
+    const sum = percentages.a + percentages.b + percentages.c + percentages.d + percentages.e;
+    console.assert(sum >= 95 && sum <= 105, 'La suma de porcentajes debe aproximar 100%');
+
+    document.getElementById('result').style.display='block';
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>
